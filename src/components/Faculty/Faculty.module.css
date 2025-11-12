@@ -1,0 +1,421 @@
+.facultySection {
+  padding: 4rem 1.5rem;
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: 0;
+  padding: 3rem 2rem;
+  box-shadow: none;
+  border: none;
+}
+
+.sectionTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(135deg, #D4AF37 0%, #FFE17B 50%, #F2C94C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+}
+
+.sectionSubtitle {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+}
+
+.facultyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2.5rem;
+  perspective: 1500px;
+}
+
+.facultyCard {
+  background: linear-gradient(145deg, 
+    rgba(15, 30, 60, 0.98) 0%,
+    rgba(20, 40, 80, 0.98) 50%,
+    rgba(15, 30, 60, 0.98) 100%
+  );
+  backdrop-filter: blur(20px);
+  border-radius: 20px 20px 40px 40px;
+  overflow: visible;
+  position: relative;
+  padding: 0;
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(212, 175, 55, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(2deg);
+  clip-path: polygon(
+    0% 5%, 5% 0%, 95% 0%, 100% 5%,
+    100% 95%, 95% 100%, 5% 100%, 0% 95%
+  );
+}
+
+/* Golden accent at bottom */
+.facultyCard::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(180deg, 
+    transparent 0%,
+    rgba(212, 175, 55, 0.05) 50%,
+    rgba(212, 175, 55, 0.15) 100%
+  );
+  border-radius: 0 0 38px 38px;
+  pointer-events: none;
+}
+
+.facultyCard:hover {
+  transform: perspective(1000px) translateY(-12px) rotateX(3deg) scale(1.02);
+  box-shadow: 
+    0 30px 70px rgba(0, 0, 0, 0.8),
+    0 0 60px rgba(212, 175, 55, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.15);
+  border-color: rgba(212, 175, 55, 0.6);
+}
+
+.videoWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.98) 0%, rgba(10, 18, 32, 0.98) 100%);
+  border-radius: 18px 18px 0 0;
+  margin: 0;
+  box-shadow: 
+    inset 0 0 60px rgba(0, 0, 0, 0.5);
+  transform: translateZ(15px);
+  transition: all 0.5s ease;
+}
+
+.facultyCard:hover .videoWrapper {
+  box-shadow: 
+    0 6px 30px rgba(0, 0, 0, 0.5),
+    inset 0 -2px 15px rgba(212, 175, 55, 0.25),
+    0 0 40px rgba(212, 175, 55, 0.2);
+}
+
+.videoThumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.facultyCard:hover .videoThumbnail {
+  transform: scale(1.05);
+}
+
+.playButton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateZ(40px);
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, 
+    rgba(212, 175, 55, 1) 0%, 
+    rgba(255, 225, 123, 1) 50%,
+    rgba(212, 175, 55, 1) 100%
+  );
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-decoration: none;
+  box-shadow: 
+    0 10px 40px rgba(212, 175, 55, 0.7),
+    0 0 60px rgba(255, 225, 123, 0.5),
+    inset 0 2px 8px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.3);
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  transform-style: preserve-3d;
+}
+
+.playButton::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, 
+    rgba(255, 225, 123, 0.4),
+    rgba(212, 175, 55, 0.2)
+  );
+  filter: blur(8px);
+  z-index: -1;
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.playButton:hover {
+  transform: translate(-50%, -50%) translateZ(50px) scale(1.2) rotate(90deg);
+  background: linear-gradient(135deg, 
+    rgba(255, 225, 123, 1) 0%, 
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 225, 123, 1) 100%
+  );
+  box-shadow: 
+    0 15px 60px rgba(212, 175, 55, 0.9),
+    0 0 80px rgba(255, 225, 123, 0.7),
+    inset 0 2px 10px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.playIcon {
+  color: var(--navy-primary);
+  font-size: 1.75rem;
+  margin-left: 6px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.facultyInfo {
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: transparent;
+  border-radius: 0 0 38px 38px;
+  transform: translateZ(10px);
+  position: relative;
+}
+
+.facultyProfile {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  position: relative;
+}
+
+/* Hexagonal photo frame */
+.facultyPhoto {
+  width: 70px;
+  height: 70px;
+  position: relative;
+  flex-shrink: 0;
+  transform: translateZ(25px);
+  transition: all 0.4s ease;
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+  object-fit: cover;
+}
+
+.facultyPhoto::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(135deg, 
+    #FFE17B 0%,
+    #F2C94C 50%,
+    #D4AF37 100%
+  );
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+  box-shadow: 
+    0 6px 20px rgba(212, 175, 55, 0.5),
+    0 0 25px rgba(255, 225, 123, 0.4),
+    inset 0 2px 6px rgba(255, 255, 255, 0.3);
+  z-index: -1;
+}
+
+.facultyCard:hover .facultyPhoto {
+  transform: translateZ(30px) scale(1.05);
+}
+
+.facultyCard:hover .facultyPhoto::before {
+  box-shadow: 
+    0 10px 30px rgba(212, 175, 55, 0.7),
+    0 0 50px rgba(255, 225, 123, 0.6),
+    inset 0 2px 10px rgba(255, 255, 255, 0.4);
+}
+
+.facultyDetails {
+  flex: 1;
+  transform: translateZ(15px);
+}
+
+.facultyName {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: 0.02em;
+  text-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(212, 175, 55, 0.3);
+  line-height: 1.3;
+}
+
+.facultySubject {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+  margin: 0 0 0.2rem 0;
+  text-shadow: 
+    0 1px 4px rgba(0, 0, 0, 0.3);
+  line-height: 1.4;
+}
+
+.facultyExperience {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+  font-weight: 400;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .facultySection {
+    padding: 3rem 0.75rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.875rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .sectionSubtitle {
+    font-size: 0.9375rem;
+    margin-bottom: 2rem;
+  }
+
+  .facultyGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    /* Reduce perspective on mobile for better performance */
+    perspective: 1000px;
+  }
+
+  .facultyCard {
+    /* Reduce 3D effects on mobile */
+    transform: rotateX(0) rotateY(0);
+  }
+
+  .facultyCard:hover {
+    transform: translateY(-10px) rotateX(0) rotateY(0) scale(1.01);
+  }
+
+  .facultyInfo {
+    padding: 1.25rem;
+  }
+
+  .facultyPhoto {
+    width: 56px;
+    height: 56px;
+    /* Reduce 3D depth on mobile */
+    transform: translateZ(10px);
+  }
+
+  .facultyCard:hover .facultyPhoto {
+    transform: translateZ(15px) scale(1.05);
+  }
+
+  .videoWrapper {
+    /* Reduce depth on mobile */
+    transform: translateZ(10px);
+  }
+
+  .playButton {
+    width: 60px;
+    height: 60px;
+    /* Reduce depth on mobile */
+    transform: translateZ(15px);
+  }
+
+  .playButton:hover {
+    transform: translateZ(20px) scale(1.15) rotate(90deg);
+  }
+
+  .facultyDetails {
+    transform: translateZ(5px);
+  }
+
+  .facultyName {
+    font-size: 1rem;
+  }
+
+  .facultySubject {
+    font-size: 0.875rem;
+  }
+
+  .facultyExperience {
+    font-size: 0.8125rem;
+  }
+
+  .playButton {
+    width: 56px;
+    height: 56px;
+  }
+
+  .playIcon {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .facultySection {
+    padding: 2.5rem 0.5rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.625rem;
+  }
+
+  .sectionSubtitle {
+    font-size: 0.875rem;
+  }
+
+  .facultyGrid {
+    gap: 1.25rem;
+  }
+
+  .facultyInfo {
+    padding: 1rem;
+  }
+
+  .facultyPhoto {
+    width: 52px;
+    height: 52px;
+  }
+
+  .facultyName {
+    font-size: 0.9375rem;
+  }
+
+  .playButton {
+    width: 52px;
+    height: 52px;
+  }
+
+  .playIcon {
+    font-size: 1.125rem;
+  }
+}

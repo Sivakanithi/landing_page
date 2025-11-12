@@ -1,0 +1,286 @@
+.trustedSection {
+  padding: 4rem 1.5rem;
+  background: transparent;
+  position: relative;
+  overflow: visible;
+  z-index: 2;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: 0;
+  padding: 3rem 2.5rem;
+  border: none;
+  box-shadow: none;
+}
+
+.sectionTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #D4AF37 0%, #FFE17B 50%, #F2C94C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+  text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+}
+
+.sectionSubtitle {
+  font-size: 1.125rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 3rem;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.trustedCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+  justify-items: center;
+}
+
+.trustCard {
+  width: 280px;
+  background: rgba(20, 25, 40, 0.85);
+  backdrop-filter: blur(15px);
+  border-radius: 32px;
+  padding: 24px 20px 28px;
+  text-align: center;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.9),
+    0 0 0 2.5px rgba(200, 200, 220, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 2.5px solid rgba(200, 200, 220, 0.35);
+  position: relative;
+  overflow: visible;
+  transform: translateY(0) scale(1);
+}
+
+.trustCard::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 32px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  filter: blur(8px);
+}
+
+.trustCard:hover {
+  transform: translateY(-15px) scale(1.03);
+  box-shadow: 
+    0 35px 80px rgba(0, 0, 0, 0.95), 
+    0 0 60px rgba(245, 158, 11, 0.3),
+    0 0 0 3px rgba(245, 158, 11, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+.trustCard:hover::before {
+  opacity: 1;
+}
+
+.thumbWrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 0;
+  margin-bottom: 20px;
+}
+
+.thumb {
+  width: 100%;
+  height: 180px;
+  background: 
+    radial-gradient(ellipse at 50% 40%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+    linear-gradient(145deg, rgba(10, 18, 32, 0.95) 0%, rgba(15, 23, 42, 0.95) 50%, rgba(10, 18, 32, 0.95) 100%);
+  border-radius: 16px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.3) inset,
+    0 2px 12px rgba(0, 0, 0, 0.4);
+  position: relative;
+  overflow: visible;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  transition: all 0.3s ease;
+}
+
+.trustCard:hover .thumb {
+  border-color: rgba(212, 175, 55, 0.6);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.3) inset,
+    0 4px 20px rgba(212, 175, 55, 0.2),
+    0 0 30px rgba(212, 175, 55, 0.15);
+}
+
+.thumb :global(img) {
+  width: 90%;
+  height: auto;
+  max-height: 140px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  transform: translateY(0);
+  filter: 
+    brightness(1.1)
+    contrast(1.05)
+    drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4))
+    drop-shadow(0 0 20px rgba(212, 175, 55, 0.1));
+  transition: all 0.3s ease;
+}
+
+.trustCard:hover .thumb :global(img) {
+  transform: translateY(-5px) scale(1.05);
+  filter: 
+    brightness(1.15)
+    contrast(1.1)
+    drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 30px rgba(212, 175, 55, 0.25));
+}
+
+.trustTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.trustSubtitle {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 4px;
+  line-height: 1.5;
+  font-weight: 400;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.exploreBtn {
+  display: block;
+  padding: 14px 42px;
+  background: linear-gradient(135deg, #D4AF37, #FFE17B);
+  color: #0a1628;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+  text-shadow: none;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.3px;
+  margin: 0 auto;
+  width: fit-content;
+}
+
+.exploreBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+}
+
+.trustedCta {
+  text-align: center;
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 18px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+@media (max-width: 1100px) {
+  .trustedCards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .trustCard {
+    width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .trustedSection {
+    padding: 60px 20px;
+  }
+
+  .sectionTitle {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+
+  .trustedCards {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .trustCard {
+    width: 100%;
+    max-width: 520px;
+    padding: 18px 18px 22px;
+  }
+
+  .thumb {
+    width: 200px;
+    height: 140px;
+    padding: 14px;
+  }
+
+  .trustTitle {
+    font-size: 20px;
+  }
+
+  .trustSubtitle {
+    font-size: 14px;
+  }
+
+  .exploreBtn {
+    padding: 12px 28px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .trustedSection {
+    padding: 40px 16px;
+  }
+
+  .sectionTitle {
+    font-size: 28px;
+  }
+
+  .thumb {
+    width: 160px;
+    height: 120px;
+  }
+
+  .trustTitle {
+    font-size: 18px;
+  }
+
+  .exploreBtn {
+    padding: 12px 22px;
+    font-size: 14px;
+  }
+}

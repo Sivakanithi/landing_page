@@ -1,0 +1,299 @@
+.coursesSection {
+  padding: 4rem 1.5rem;
+  background: transparent;
+  color: var(--navy-primary);
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: 0;
+  padding: 3rem 2rem;
+  box-shadow: none;
+  border: none;
+}
+
+.sectionTitle {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #D4AF37 0%, #FFE17B 50%, #F2C94C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+}
+
+.coursesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  padding: 0 0.5rem;
+  margin-top: 2.5rem;
+  perspective: 1500px;
+}
+
+.courseCard {
+  background: linear-gradient(145deg, 
+    rgba(15, 30, 60, 0.98) 0%,
+    rgba(20, 40, 80, 0.98) 50%,
+    rgba(15, 30, 60, 0.98) 100%
+  );
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  border-radius: 30px 30px 15px 15px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 
+    0 15px 45px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(212, 175, 55, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  position: relative;
+  overflow: visible;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(2deg);
+  clip-path: polygon(
+    10% 0%, 90% 0%, 100% 10%,
+    100% 90%, 95% 100%, 5% 100%,
+    0% 90%, 0% 10%
+  );
+}
+
+/* Golden glow at bottom */
+.courseCard::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(180deg, 
+    transparent 0%,
+    rgba(212, 175, 55, 0.05) 50%,
+    rgba(212, 175, 55, 0.15) 100%
+  );
+  border-radius: 0 0 13px 13px;
+  pointer-events: none;
+}
+
+.courseCard:hover {
+  transform: perspective(1000px) translateY(-10px) rotateX(3deg) scale(1.02);
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.7),
+    0 0 50px rgba(212, 175, 55, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.15);
+  border-color: rgba(212, 175, 55, 0.6);
+}
+
+.courseIcon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+  position: relative;
+  transform: translateZ(25px);
+  filter: drop-shadow(0 6px 16px rgba(212, 175, 55, 0.3));
+}
+
+.courseIcon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(1.1) contrast(1.1);
+}
+
+.courseCard:hover .courseIcon {
+  transform: translateZ(30px) scale(1.1) rotateY(4deg);
+  filter: drop-shadow(0 10px 25px rgba(212, 175, 55, 0.5));
+}
+
+.courseCard:hover .courseIcon img {
+  filter: brightness(1.2) contrast(1.2);
+}
+
+.courseTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.625rem;
+  letter-spacing: 0.02em;
+  text-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(212, 175, 55, 0.3);
+  transform: translateZ(18px);
+  transition: all 0.3s ease;
+}
+
+.courseDescription {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transform: translateZ(12px);
+  transition: all 0.3s ease;
+}
+
+.courseBtn {
+  background: linear-gradient(135deg, #D4AF37, #FFE17B);
+  color: #0a1628;
+  border: none;
+  padding: 0.65rem 1.75rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 3px 12px rgba(212, 175, 55, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  transform: translateZ(20px);
+  position: relative;
+  overflow: hidden;
+}
+
+.courseBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.courseBtn:hover::before {
+  left: 100%;
+}
+
+.courseBtn:hover {
+  transform: translateZ(25px) scale(1.05);
+  box-shadow: 
+    0 5px 20px rgba(212, 175, 55, 0.6),
+    inset 0 1px 3px rgba(255, 255, 255, 0.4);
+  background: linear-gradient(135deg, #FFE17B, #F2C94C);
+}
+
+.courseBtn:active {
+  transform: translateZ(18px) scale(0.98);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .coursesSection {
+    padding: 3rem 0.75rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.875rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .sectionSubtitle {
+    font-size: 0.9375rem;
+  }
+
+  .coursesGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    perspective: 1000px;
+  }
+
+  .courseCard {
+    padding: 1.75rem 1.5rem;
+    transform: perspective(1000px) rotateX(0);
+  }
+
+  .courseCard:hover {
+    transform: perspective(1000px) translateY(-8px) rotateX(0) scale(1.02);
+  }
+
+  .courseIcon {
+    width: 70px;
+    height: 70px;
+    transform: translateZ(15px);
+  }
+
+  .courseCard:hover .courseIcon {
+    transform: translateZ(20px) scale(1.08);
+  }
+
+  .courseTitle {
+    font-size: 1.125rem;
+    transform: translateZ(10px);
+  }
+
+  .courseDescription {
+    font-size: 0.875rem;
+    transform: translateZ(8px);
+  }
+
+  .courseBtn {
+    padding: 0.625rem 1.5rem;
+    font-size: 0.9rem;
+    transform: translateZ(12px);
+  }
+
+  .courseBtn:hover {
+    transform: translateZ(15px) scale(1.03);
+  }
+}
+
+@media (max-width: 480px) {
+  .coursesSection {
+    padding: 2.5rem 0.5rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.625rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .sectionSubtitle {
+    font-size: 0.875rem;
+  }
+
+  .coursesGrid {
+    gap: 1rem;
+  }
+
+  .courseCard {
+    padding: 1.25rem;
+  }
+
+  .courseIcon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.25rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .courseTitle {
+    font-size: 1rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .courseDescription {
+    font-size: 0.8125rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .courseBtn {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
+}
