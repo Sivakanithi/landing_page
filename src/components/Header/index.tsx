@@ -10,7 +10,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={styles.container}>
         <div className={styles.logo}>
-          <Image src="/assets/amigos-logo.png" alt="Amigos IAS" width={280} height={50} className={styles.logoImage} />
+          <Image src="/assets/amigos-logo.png" alt="Amigos IAS" width={340} height={68} className={styles.logoImage} />
         </div>
         
         <nav className={styles.nav}>

@@ -1,5 +1,5 @@
 .coursesSection {
-  padding: 4rem 1.5rem;
+  padding: 3rem 1.5rem;
   background: transparent;
   color: var(--navy-primary);
   position: relative;
@@ -7,12 +7,12 @@
 }
 
 .container {
-  max-width: 1300px;
+  max-width: 1100px;
   margin: 0 auto;
   background: transparent;
   backdrop-filter: none;
   border-radius: 0;
-  padding: 3rem 2rem;
+  padding: 2rem 1.5rem;
   box-shadow: none;
   border: none;
 }
@@ -20,147 +20,169 @@
 .sectionTitle {
   text-align: center;
   font-family: 'Playfair Display', serif;
-  font-size: 2.25rem;
+  font-size: 1.875rem;
   font-weight: 700;
   background: linear-gradient(135deg, #D4AF37 0%, #FFE17B 50%, #F2C94C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
   letter-spacing: 0.5px;
   text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
 }
 
+.sectionSubtitle {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.125rem;
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+}
+
+.coursesContainer {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.5rem;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255, 225, 123, 0.03) 0%, transparent 50%),
+    linear-gradient(145deg, rgba(10, 18, 32, 0.96), rgba(15, 23, 42, 0.96)) padding-box,
+    linear-gradient(135deg, #FFE17B, #F2C94C 50%, #D4AF37) border-box;
+  border: 2px solid transparent;
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 225, 123, 0.18) inset,
+    0 0 80px rgba(212, 175, 55, 0.15);
+  overflow: visible;
+  position: relative;
+  animation: container-glow 4s ease-in-out infinite;
+}
+
+@keyframes container-glow {
+  0%, 100% {
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 225, 123, 0.18) inset,
+      0 0 80px rgba(212, 175, 55, 0.15);
+  }
+  50% {
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 225, 123, 0.3) inset,
+      0 0 100px rgba(212, 175, 55, 0.25);
+  }
+}
+
 .coursesGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem;
-  padding: 0 0.5rem;
-  margin-top: 2.5rem;
-  perspective: 1500px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  flex: 1;
+  max-width: 560px;
 }
 
 .courseCard {
   background: linear-gradient(145deg, 
-    rgba(15, 30, 60, 0.98) 0%,
-    rgba(20, 40, 80, 0.98) 50%,
-    rgba(15, 30, 60, 0.98) 100%
+    rgba(25, 35, 55, 0.98) 0%,
+    rgba(30, 42, 65, 0.98) 100%
   );
-  backdrop-filter: blur(20px);
-  border: 2px solid rgba(212, 175, 55, 0.3);
-  border-radius: 30px 30px 15px 15px;
-  padding: 2rem 1.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 20px;
+  padding: 1.5rem 1rem;
   text-align: center;
-  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 
-    0 15px 45px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(212, 175, 55, 0.2),
-    inset 0 2px 4px rgba(255, 255, 255, 0.1);
-  cursor: pointer;
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(212, 175, 55, 0.15) inset;
   position: relative;
-  overflow: visible;
-  transform-style: preserve-3d;
-  transform: perspective(1000px) rotateX(2deg);
-  clip-path: polygon(
-    10% 0%, 90% 0%, 100% 10%,
-    100% 90%, 95% 100%, 5% 100%,
-    0% 90%, 0% 10%
-  );
+  overflow: hidden;
+  cursor: pointer;
 }
 
-/* Golden glow at bottom */
-.courseCard::after {
+.courseCard::before {
   content: '';
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 80px;
-  background: linear-gradient(180deg, 
-    transparent 0%,
-    rgba(212, 175, 55, 0.05) 50%,
-    rgba(212, 175, 55, 0.15) 100%
-  );
-  border-radius: 0 0 13px 13px;
-  pointer-events: none;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(255, 225, 123, 0.08), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.courseCard:hover::before {
+  opacity: 1;
 }
 
 .courseCard:hover {
-  transform: perspective(1000px) translateY(-10px) rotateX(3deg) scale(1.02);
+  transform: translateY(-8px) scale(1.02);
   box-shadow: 
-    0 25px 60px rgba(0, 0, 0, 0.7),
-    0 0 50px rgba(212, 175, 55, 0.5),
-    inset 0 2px 4px rgba(255, 255, 255, 0.15);
-  border-color: rgba(212, 175, 55, 0.6);
+    0 20px 60px rgba(0, 0, 0, 0.7),
+    0 0 60px rgba(212, 175, 55, 0.4),
+    0 0 100px rgba(255, 225, 123, 0.2),
+    0 0 0 1px rgba(255, 225, 123, 0.4) inset;
+  border-color: rgba(212, 175, 55, 0.7);
 }
 
 .courseIcon {
-  width: 75px;
-  height: 75px;
-  margin: 0 auto 1.25rem;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 0.875rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.4s ease;
-  position: relative;
-  transform: translateZ(25px);
-  filter: drop-shadow(0 6px 16px rgba(212, 175, 55, 0.3));
+  transition: transform 0.4s ease;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(255, 225, 123, 0.08));
+  border-radius: 14px;
+  padding: 0.625rem;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.2);
 }
 
 .courseIcon img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: brightness(1.1) contrast(1.1);
+  filter: brightness(1.1) drop-shadow(0 2px 8px rgba(212, 175, 55, 0.3));
 }
 
 .courseCard:hover .courseIcon {
-  transform: translateZ(30px) scale(1.1) rotateY(4deg);
-  filter: drop-shadow(0 10px 25px rgba(212, 175, 55, 0.5));
-}
-
-.courseCard:hover .courseIcon img {
-  filter: brightness(1.2) contrast(1.2);
+  transform: scale(1.1) translateY(-4px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
 }
 
 .courseTitle {
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #ffffff;
-  margin-bottom: 0.625rem;
+  margin-bottom: 0.375rem;
   letter-spacing: 0.02em;
-  text-shadow: 
-    0 2px 8px rgba(0, 0, 0, 0.5),
-    0 0 20px rgba(212, 175, 55, 0.3);
-  transform: translateZ(18px);
-  transition: all 0.3s ease;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
-.courseDescription {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 1.5rem;
+.courseSubtitle {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1rem;
   font-weight: 400;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-  transform: translateZ(12px);
-  transition: all 0.3s ease;
 }
 
 .courseBtn {
-  background: linear-gradient(135deg, #D4AF37, #FFE17B);
+  background: linear-gradient(135deg, #D4AF37 0%, #FFE17B 100%);
   color: #0a1628;
   border: none;
-  padding: 0.65rem 1.75rem;
+  padding: 0.5rem 1.25rem;
   border-radius: 10px;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 
-    0 3px 12px rgba(212, 175, 55, 0.4),
+    0 4px 16px rgba(212, 175, 55, 0.35),
     inset 0 1px 2px rgba(255, 255, 255, 0.3);
-  transform: translateZ(20px);
   position: relative;
   overflow: hidden;
 }
@@ -172,8 +194,8 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transition: left 0.5s ease;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.6s ease;
 }
 
 .courseBtn:hover::before {
@@ -181,15 +203,61 @@
 }
 
 .courseBtn:hover {
-  transform: translateZ(25px) scale(1.05);
+  transform: translateY(-2px);
   box-shadow: 
-    0 5px 20px rgba(212, 175, 55, 0.6),
+    0 6px 20px rgba(212, 175, 55, 0.5),
     inset 0 1px 3px rgba(255, 255, 255, 0.4);
-  background: linear-gradient(135deg, #FFE17B, #F2C94C);
+  background: linear-gradient(135deg, #FFE17B 0%, #F2C94C 100%);
 }
 
 .courseBtn:active {
-  transform: translateZ(18px) scale(0.98);
+  transform: translateY(0);
+}
+
+/* UPSC Emblem */
+.upscEmblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 300px;
+  padding: 0.75rem;
+  position: relative;
+  height: 100%;
+}
+
+.emblemImage {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 300px;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 16px rgba(212, 175, 55, 0.4)) 
+          brightness(1.1);
+  border-radius: 24px;
+}
+
+@keyframes float-emblem {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-15px) scale(1.02);
+  }
+}
+
+@keyframes emblem-glow {
+  0%, 100% {
+    filter: drop-shadow(0 8px 24px rgba(212, 175, 55, 0.7)) 
+            drop-shadow(0 0 80px rgba(255, 225, 123, 0.5))
+            brightness(1.15) contrast(1.2);
+  }
+  50% {
+    filter: drop-shadow(0 12px 36px rgba(212, 175, 55, 0.9)) 
+            drop-shadow(0 0 100px rgba(255, 225, 123, 0.7))
+            brightness(1.2) contrast(1.25);
+  }
 }
 
 /* Mobile Responsive */
@@ -200,56 +268,57 @@
 
   .sectionTitle {
     font-size: 1.875rem;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
   }
 
   .sectionSubtitle {
     font-size: 0.9375rem;
+    margin-bottom: 2rem;
+  }
+
+  .coursesContainer {
+    flex-direction: column;
+    padding: 1.75rem;
+    gap: 1.5rem;
   }
 
   .coursesGrid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-    perspective: 1000px;
+    gap: 1rem;
   }
 
   .courseCard {
-    padding: 1.75rem 1.5rem;
-    transform: perspective(1000px) rotateX(0);
-  }
-
-  .courseCard:hover {
-    transform: perspective(1000px) translateY(-8px) rotateX(0) scale(1.02);
+    padding: 1.5rem 1.25rem;
   }
 
   .courseIcon {
-    width: 70px;
-    height: 70px;
-    transform: translateZ(15px);
-  }
-
-  .courseCard:hover .courseIcon {
-    transform: translateZ(20px) scale(1.08);
+    width: 50px;
+    height: 50px;
   }
 
   .courseTitle {
-    font-size: 1.125rem;
-    transform: translateZ(10px);
+    font-size: 0.9375rem;
   }
 
-  .courseDescription {
-    font-size: 0.875rem;
-    transform: translateZ(8px);
+  .courseSubtitle {
+    font-size: 0.8125rem;
   }
 
   .courseBtn {
-    padding: 0.625rem 1.5rem;
-    font-size: 0.9rem;
-    transform: translateZ(12px);
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
   }
 
-  .courseBtn:hover {
-    transform: translateZ(15px) scale(1.03);
+  .upscEmblem {
+    width: 100%;
+    max-width: 250px;
+    margin: 0 auto;
+    padding: 1rem 0;
+  }
+
+  .emblemImage {
+    max-width: 160px;
+    max-height: 320px;
   }
 }
 
@@ -265,35 +334,30 @@
 
   .sectionSubtitle {
     font-size: 0.875rem;
+    margin-bottom: 1.5rem;
   }
 
-  .coursesGrid {
-    gap: 1rem;
+  .coursesContainer {
+    padding: 1.25rem;
   }
 
   .courseCard {
-    padding: 1.25rem;
+    padding: 1.25rem 1rem;
   }
 
   .courseIcon {
     width: 44px;
     height: 44px;
-    font-size: 1.25rem;
-    margin-bottom: 0.875rem;
   }
 
-  .courseTitle {
-    font-size: 1rem;
-    margin-bottom: 0.625rem;
+  .upscEmblem {
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
   }
 
-  .courseDescription {
-    font-size: 0.8125rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .courseBtn {
-    padding: 0.5rem 1rem;
-    font-size: 0.75rem;
+  .emblemImage {
+    max-width: 140px;
+    max-height: 280px;
   }
 }

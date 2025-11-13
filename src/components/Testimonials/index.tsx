@@ -80,6 +80,17 @@ const successStories = [
     attempt: '1st',
     story: 'Strategic planning and consistent effort made the difference.'
   },
+  {
+    id: 4,
+    name: 'Karthik Reddy',
+    rank: 'AIR 78',
+    year: '2023',
+    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
+    videoId: 'dQw4w9WgXcQ',
+    journey: '16 Months',
+    attempt: '1st',
+    story: 'Great current affairs coverage and timely revisions made the difference.'
+  },
 ]
 
 export default function Testimonials() {
@@ -148,6 +159,7 @@ export default function Testimonials() {
 
         {/* Testimonials Carousel */}
         <h3 className={styles.carouselTitle}>What Our Toppers Say</h3>
+        <p className={styles.clickNote}>💡 Click on any card to watch their success story video</p>
         <div className={styles.tCarousel}>
           <div className={styles.tTrack} ref={trackRef}>
             {testimonials.map((testimonial, index) => (

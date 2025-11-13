@@ -83,23 +83,19 @@
   position: relative;
 }
 
+
 .marqueeWrapper::before {
   content: '';
   position: absolute;
   left: 0;
   top: 0;
   bottom: 0;
-  width: 150px;
-  background: linear-gradient(
-    to right,
-    rgba(212, 175, 55, 0.85) 0%,
-    rgba(212, 175, 55, 0.6) 30%,
-    transparent 100%
-  );
-  backdrop-filter: blur(8px);
+  width: 80px;
+  background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0.0) 100%);
   z-index: 2;
   pointer-events: none;
 }
+
 
 .marqueeWrapper::after {
   content: '';
@@ -107,14 +103,8 @@
   right: 0;
   top: 0;
   bottom: 0;
-  width: 150px;
-  background: linear-gradient(
-    to left,
-    rgba(245, 158, 11, 0.85) 0%,
-    rgba(245, 158, 11, 0.6) 30%,
-    transparent 100%
-  );
-  backdrop-filter: blur(8px);
+  width: 80px;
+  background: linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0.0) 100%);
   z-index: 2;
   pointer-events: none;
 }
@@ -139,4 +129,60 @@
 @keyframes marqueeShine {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(100%); }
+}
+
+/* Mobile refinements: trim edge fades and padding */
+@media (max-width: 768px) {
+  .marqueeSection {
+    padding: 8px 0;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    box-shadow:
+      0 2px 10px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 0 20px rgba(251, 191, 36, 0.35);
+  }
+
+  /* Tone down central shine overlay on mobile */
+  .marqueeSection::before {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.18) 50%,
+      transparent 100%
+    );
+  }
+
+  /* Reduce edge masks so they don't cover content */
+  .marqueeWrapper::before,
+  .marqueeWrapper::after {
+    width: 56px;
+    backdrop-filter: blur(4px);
+  }
+
+  .marqueeWrapper::before {
+    background: linear-gradient(
+      to right,
+      rgba(212, 175, 55, 0.55) 0%,
+      rgba(212, 175, 55, 0.35) 40%,
+      transparent 100%
+    );
+  }
+
+  .marqueeWrapper::after {
+    background: linear-gradient(
+      to left,
+      rgba(245, 158, 11, 0.55) 0%,
+      rgba(245, 158, 11, 0.35) 40%,
+      transparent 100%
+    );
+  }
+
+  .marqueeContent {
+    font-size: 14px;
+  }
+
+  .marqueeContent span {
+    padding: 0 1rem;
+  }
 }

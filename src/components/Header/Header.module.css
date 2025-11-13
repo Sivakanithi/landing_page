@@ -26,10 +26,11 @@
   flex-shrink: 0;
 }
 
+
 .logoImage {
-  height: 50px;
+  height: 68px;
   width: auto;
-  max-width: 280px;
+  max-width: 340px;
   transition: all 0.3s ease;
   filter: drop-shadow(0 4px 12px rgba(212, 175, 55, 0.4));
   cursor: pointer;
@@ -48,9 +49,14 @@
   align-items: center;
 }
 
+
 @media (max-width: 768px) {
   .nav {
     display: none;
+  }
+  .logoImage {
+    height: 54px;
+    max-width: 220px;
   }
 }
 
